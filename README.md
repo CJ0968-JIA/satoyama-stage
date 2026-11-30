@@ -1,4 +1,3 @@
-
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
@@ -52,31 +51,29 @@
         }
     </style>
 </head>
-<body class="text-slate-800 min-h-screen flex flex-col justify-between">
+<body class="text-slate-800 min-h-screen flex flex-col justify-between overflow-x-hidden">
 
-    <!-- 頂部導覽列 (進度指示與快速切換) -->
+    <!-- 頂部導覽列 (進度指示與快速切換，針對手機版優化防跑版) -->
     <header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-40 border-b border-slate-200">
-        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
-            <div class="flex items-center space-x-2 cursor-pointer" onclick="navigateTo('home')">
-                <span class="bg-primary-blue text-white text-xs font-bold px-2.5 py-1 rounded-full">STAGE 02</span>
-                <h1 class="font-serif font-bold text-base sm:text-lg text-primary-teal truncate">宮燈大道的里山共生</h1>
+        <div class="max-w-4xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center space-x-2 cursor-pointer min-w-0" onclick="navigateTo('home')">
+                <span class="bg-primary-blue text-white text-[11px] sm:text-xs font-bold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full shrink-0">STAGE 02</span>
+                <h1 class="font-serif font-bold text-sm sm:text-lg text-primary-teal truncate">宮燈大道的里山共生</h1>
             </div>
             
-            <!-- 步驟進度指示器 -->
-            <nav class="flex items-center space-x-1 sm:space-x-2 text-xs sm:text-sm">
-                <button onclick="navigateTo('home')" id="nav-home" class="nav-btn px-2.5 py-1.5 rounded-lg font-medium transition bg-primary-teal text-white">首頁</button>
-                <span class="text-slate-300"><i class="fa-solid fa-chevron-right text-xs"></i></span>
-                <button onclick="navigateTo('hint')" id="nav-hint" class="nav-btn px-2.5 py-1.5 rounded-lg font-medium transition text-slate-600 hover:bg-slate-100">提示</button>
-                <span class="text-slate-300"><i class="fa-solid fa-chevron-right text-xs"></i></span>
-                <button onclick="navigateTo('learn')" id="nav-learn" class="nav-btn px-2.5 py-1.5 rounded-lg font-medium transition text-slate-600 hover:bg-slate-100">教學</button>
-                <span class="text-slate-300"><i class="fa-solid fa-chevron-right text-xs"></i></span>
-                <button onclick="navigateTo('game')" id="nav-game" class="nav-btn px-2.5 py-1.5 rounded-lg font-medium transition text-slate-600 hover:bg-slate-100">挑戰</button>
+            <!-- 步驟進度指示器 (已移除提示頁，保留首頁、教學、挑戰) -->
+            <nav class="flex items-center space-x-1 sm:space-x-2 text-xs sm:text-sm ml-auto">
+                <button onclick="navigateTo('home')" id="nav-home" class="nav-btn px-2.5 py-1.5 rounded-lg font-medium transition bg-primary-teal text-white whitespace-nowrap">首頁</button>
+                <span class="text-slate-300"><i class="fa-solid fa-chevron-right text-[10px]"></i></span>
+                <button onclick="navigateTo('learn')" id="nav-learn" class="nav-btn px-2.5 py-1.5 rounded-lg font-medium transition text-slate-600 hover:bg-slate-100 whitespace-nowrap">教學</button>
+                <span class="text-slate-300"><i class="fa-solid fa-chevron-right text-[10px]"></i></span>
+                <button onclick="navigateTo('game')" id="nav-game" class="nav-btn px-2.5 py-1.5 rounded-lg font-medium transition text-slate-600 hover:bg-slate-100 whitespace-nowrap">挑戰</button>
             </nav>
         </div>
     </header>
 
     <!-- 主要內容區 -->
-    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-6 sm:py-10">
+    <main class="flex-grow max-w-4xl w-full mx-auto px-3 sm:px-4 py-5 sm:py-10">
 
         <!-- ========================================== -->
         <!-- 頁面 1：首頁 (Home Page)                    -->
@@ -84,7 +81,7 @@
         <section id="page-home" class="page-section active">
             <div class="bg-white rounded-3xl shadow-lg overflow-hidden theme-border">
                 <!-- 視覺橫幅 -->
-                <div class="relative h-64 sm:h-80 bg-gradient-to-br from-primary-teal to-primary-blue flex items-center justify-center p-6 text-center overflow-hidden">
+                <div class="relative h-56 sm:h-80 bg-gradient-to-br from-primary-teal to-primary-blue flex items-center justify-center p-5 sm:p-6 text-center overflow-hidden">
                     <!-- 簡約幾何裝飾 SVG -->
                     <svg class="absolute inset-0 w-full h-full opacity-15" viewBox="0 0 800 400" fill="none">
                         <circle cx="150" cy="100" r="140" fill="#ffffff"/>
@@ -93,59 +90,55 @@
                     </svg>
                     
                     <div class="relative z-10 max-w-2xl">
-                        <div class="inline-flex items-center space-x-2 bg-white/15 backdrop-blur-sm text-white px-4 py-1.5 rounded-full text-sm font-medium mb-4 border border-white/25">
+                        <div class="inline-flex items-center space-x-2 bg-white/15 backdrop-blur-sm text-white px-3.5 py-1 rounded-full text-xs sm:text-sm font-medium mb-3 sm:mb-4 border border-white/25">
                             <i class="fa-solid fa-leaf"></i>
                             <span>校園實境生態探索計畫 • 第二關</span>
                         </div>
-                        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white tracking-wide mb-3">
+                        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white tracking-wide mb-2 sm:mb-3">
                             陸地生態
                         </h2>
-                        <p class="font-serif text-xl sm:text-2xl text-white/90 font-medium">
+                        <p class="font-serif text-lg sm:text-2xl text-white/90 font-medium">
                             —— 宮燈大道的里山共生 ——
                         </p>
                     </div>
                 </div>
 
                 <!-- 首頁導讀內容 -->
-                <div class="p-6 sm:p-10">
+                <div class="p-5 sm:p-10">
                     <div class="flex flex-col md:flex-row gap-6 items-center mb-8">
                         <div class="flex-1 space-y-4">
-                            <h3 class="text-xl font-bold text-primary-teal flex items-center gap-2">
+                            <h3 class="text-lg sm:text-xl font-bold text-primary-teal flex items-center gap-2">
                                 <i class="fa-solid fa-compass text-primary-blue"></i> 探索任務簡介
                             </h3>
-                            <p class="text-slate-600 leading-relaxed">
+                            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
                                 歡迎來到校園中最具歷史韻味的「宮燈大道」。在紅磚綠瓦的古典建築之間，不僅承載著歲月的記憶，更隱藏著人與自然和諧共存的<strong class="text-primary-teal">「里山（Satoyama）」</strong>生態智慧。
                             </p>
-                            <p class="text-slate-600 leading-relaxed">
-                                在本關卡中，你將跟隨線索尋找躲藏的黃色小鴨，認識校園原生伴生植物與昆蟲，並化身<strong class="text-primary-blue">「生態攝影師」</strong>完成實地拍攝挑戰！
+                            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                                在本關卡中，你將認識校園原生伴生植物與昆蟲，並化身<strong class="text-primary-blue">「生態攝影師」</strong>完成實地拍攝與五道知識挑戰！
                             </p>
                         </div>
                         
                         <!-- 關卡流程小卡 -->
                         <div class="w-full md:w-72 bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-3">
-                            <h4 class="font-bold text-primary-teal text-sm uppercase tracking-wider border-b border-slate-200 pb-2">探索四部曲</h4>
+                            <h4 class="font-bold text-primary-teal text-sm uppercase tracking-wider border-b border-slate-200 pb-2">探索三部曲</h4>
                             <div class="flex items-center gap-3 text-sm">
-                                <span class="w-6 h-6 rounded-full bg-primary-teal text-white flex items-center justify-center font-bold text-xs">1</span>
-                                <span>閱讀破關提示，鎖定探索地點</span>
+                                <span class="w-6 h-6 rounded-full bg-primary-teal text-white flex items-center justify-center font-bold text-xs shrink-0">1</span>
+                                <span>學習里山概念與物種數位資料集</span>
                             </div>
                             <div class="flex items-center gap-3 text-sm">
-                                <span class="w-6 h-6 rounded-full bg-primary-teal text-white flex items-center justify-center font-bold text-xs">2</span>
-                                <span>學習里山概念與物種資料集</span>
-                            </div>
-                            <div class="flex items-center gap-3 text-sm">
-                                <span class="w-6 h-6 rounded-full bg-primary-blue text-white flex items-center justify-center font-bold text-xs">3</span>
+                                <span class="w-6 h-6 rounded-full bg-primary-blue text-white flex items-center justify-center font-bold text-xs shrink-0">2</span>
                                 <span>啟動相機拍攝薔薇花叢或葉片</span>
                             </div>
                             <div class="flex items-center gap-3 text-sm">
-                                <span class="w-6 h-6 rounded-full bg-primary-blue text-white flex items-center justify-center font-bold text-xs">4</span>
-                                <span>回答生態謎題，取得下一關線索</span>
+                                <span class="w-6 h-6 rounded-full bg-primary-blue text-white flex items-center justify-center font-bold text-xs shrink-0">3</span>
+                                <span>完成五題生態測驗，取得下一關線索</span>
                             </div>
                         </div>
                     </div>
 
                     <div class="flex justify-center pt-2">
-                        <button onclick="navigateTo('hint')" class="w-full sm:w-auto bg-primary-blue hover:bg-[#006285] text-white font-bold text-lg px-8 py-4 rounded-2xl shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5 flex items-center justify-center gap-3">
-                            <span>開始探索：查看破關提示</span>
+                        <button onclick="navigateTo('learn')" class="w-full sm:w-auto bg-primary-blue hover:bg-[#006285] text-white font-bold text-base sm:text-lg px-6 sm:px-8 py-4 rounded-2xl shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5 flex items-center justify-center gap-3">
+                            <span>開始探索：進入生態教學</span>
                             <i class="fa-solid fa-arrow-right"></i>
                         </button>
                     </div>
@@ -154,93 +147,25 @@
         </section>
 
         <!-- ========================================== -->
-        <!-- 頁面 2：破關提示頁 (Hint Page)              -->
-        <!-- ========================================== -->
-        <section id="page-hint" class="page-section">
-            <div class="bg-white rounded-3xl shadow-lg overflow-hidden theme-border p-6 sm:p-10">
-                <div class="flex items-center justify-between border-b border-slate-200 pb-4 mb-6">
-                    <div class="flex items-center gap-3">
-                        <div class="w-12 h-12 rounded-2xl bg-primary-teal/10 text-primary-teal flex items-center justify-center text-2xl">
-                            <i class="fa-solid fa-map-location-dot"></i>
-                        </div>
-                        <div>
-                            <span class="text-xs font-bold text-primary-blue uppercase tracking-wider">LOCATION CLUE</span>
-                            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-800">關卡二：破關提示</h2>
-                        </div>
-                    </div>
-                    <!-- 黃色小鴨提示標籤 -->
-                    <div class="bg-primary-blue/10 border border-primary-blue/30 px-3 py-1.5 rounded-full flex items-center gap-2 text-primary-blue text-sm font-bold animate-bounce">
-                        <span>🦆</span>
-                        <span class="hidden sm:inline">尋找黃色小鴨</span>
-                    </div>
-                </div>
-
-                <!-- 線索拆解引導 -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex items-start gap-3">
-                        <div class="w-8 h-8 rounded-lg bg-primary-teal/10 text-primary-teal flex items-center justify-center shrink-0 mt-0.5">
-                            <i class="fa-solid fa-torii-gate"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-slate-800 text-sm">建築特徵</h4>
-                            <p class="text-xs text-slate-600 mt-1">紅磚牆面、綠色琉璃瓦與古典宮燈造型的長廊步道。</p>
-                        </div>
-                    </div>
-
-                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex items-start gap-3">
-                        <div class="w-8 h-8 rounded-lg bg-primary-teal/10 text-primary-teal flex items-center justify-center shrink-0 mt-0.5">
-                            <i class="fa-solid fa-seedling"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-slate-800 text-sm">觀察重點</h4>
-                            <p class="text-xs text-slate-600 mt-1">留意步道兩側灌木叢（如薔薇花）與老樹下的昆蟲活動。</p>
-                        </div>
-                    </div>
-
-                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex items-start gap-3">
-                        <div class="w-8 h-8 rounded-lg bg-primary-blue/10 text-primary-blue flex items-center justify-center shrink-0 mt-0.5">
-                            <i class="fa-solid fa-magnifying-glass"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-slate-800 text-sm">隱藏目標</h4>
-                            <p class="text-xs text-slate-600 mt-1">找到大樹樹蔭下的黃色小鴨標記，確認抵達正確地點！</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 導覽按鈕 -->
-                <div class="flex flex-col sm:flex-row justify-between items-center gap-4 pt-4 border-t border-slate-100">
-                    <button onclick="navigateTo('home')" class="w-full sm:w-auto px-6 py-3 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-100 font-medium transition flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-arrow-left"></i> 返回首頁
-                    </button>
-                    <button onclick="navigateTo('learn')" class="w-full sm:w-auto bg-primary-teal hover:bg-[#005557] text-white font-bold px-8 py-3.5 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
-                        <span>我抵達現場了！進入生態教學</span>
-                        <i class="fa-solid fa-book-open"></i>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================== -->
-        <!-- 頁面 3：教學頁面 (Learning & Dataset Page)   -->
+        <!-- 頁面 2：教學頁面 (Learning & Dataset Page)   -->
         <!-- ========================================== -->
         <section id="page-learn" class="page-section">
             <div class="space-y-6">
                 
                 <!-- 區塊 A：里山概念講解 -->
-                <div class="bg-white rounded-3xl shadow-lg overflow-hidden theme-border p-6 sm:p-8">
-                    <div class="flex items-center gap-3 mb-4">
+                <div class="bg-white rounded-3xl shadow-lg overflow-hidden theme-border p-5 sm:p-8">
+                    <div class="flex flex-wrap items-center gap-2 sm:gap-3 mb-4">
                         <span class="bg-primary-teal text-white text-xs font-bold px-3 py-1 rounded-full">知識講堂</span>
-                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-800">什麼是「里山（Satoyama）」共生？</h2>
+                        <h2 class="font-serif text-xl sm:text-3xl font-bold text-slate-800">什麼是「里山（Satoyama）」共生？</h2>
                     </div>
                     
-                    <p class="text-slate-600 leading-relaxed mb-6">
+                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
                         <strong class="text-primary-teal">「里山」</strong>源自日本，指的是介於高山森林與都市平原之間的過渡地帶——包含村落、農田、池塘與次生林。在這個環境中，人類適度地維護與利用自然資源，反而創造出多樣化的棲地，讓野生動植物得以與人類和諧共存。
                     </p>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-primary-teal/5 p-5 rounded-2xl border border-primary-teal/20">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-primary-teal/5 p-4 sm:p-5 rounded-2xl border border-primary-teal/20">
                         <div class="space-y-2">
-                            <h3 class="font-bold text-primary-teal flex items-center gap-2">
+                            <h3 class="font-bold text-primary-teal flex items-center gap-2 text-base">
                                 <i class="fa-solid fa-tree"></i> 宮燈大道的微縮里山生態
                             </h3>
                             <p class="text-sm text-slate-700 leading-relaxed">
@@ -248,7 +173,7 @@
                             </p>
                         </div>
                         <div class="space-y-2">
-                            <h3 class="font-bold text-primary-blue flex items-center gap-2">
+                            <h3 class="font-bold text-primary-blue flex items-center gap-2 text-base">
                                 <i class="fa-solid fa-handshake-angle"></i> 伴生植物與昆蟲的互利關係
                             </h3>
                             <p class="text-sm text-slate-700 leading-relaxed">
@@ -259,37 +184,37 @@
                 </div>
 
                 <!-- 區塊 B：校園陸地生態物種數位資料集 -->
-                <div class="bg-white rounded-3xl shadow-lg p-6 sm:p-8 border border-slate-200">
+                <div class="bg-white rounded-3xl shadow-lg p-5 sm:p-8 border border-slate-200">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                         <div>
                             <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-800 flex items-center gap-2">
                                 <i class="fa-solid fa-database text-primary-teal"></i> 校園陸地生態數位資料集
                             </h3>
-                            <p class="text-sm text-slate-500 mt-1">點擊下方分類標籤，瀏覽宮燈大道常見的伴生植物與共生昆蟲檔案</p>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1">點擊下方分類標籤，瀏覽宮燈大道常見的伴生植物與共生昆蟲檔案</p>
                         </div>
 
-                        <!-- 資料集篩選按鈕 -->
-                        <div class="flex bg-slate-100 p-1 rounded-xl self-start">
-                            <button onclick="filterDataset('all')" id="filter-all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-primary-teal shadow-sm transition">全部物種 (6)</button>
-                            <button onclick="filterDataset('plant')" id="filter-plant" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">伴生植物 (3)</button>
-                            <button onclick="filterDataset('insect')" id="filter-insect" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">常見昆蟲 (3)</button>
+                        <!-- 資料集篩選按鈕 (手機版滿版均分防跑版) -->
+                        <div class="grid grid-cols-3 sm:flex bg-slate-100 p-1 rounded-xl w-full sm:w-auto">
+                            <button onclick="filterDataset('all')" id="filter-all" class="filter-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-primary-teal shadow-sm transition text-center whitespace-nowrap">全部 (6)</button>
+                            <button onclick="filterDataset('plant')" id="filter-plant" class="filter-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition text-center whitespace-nowrap">植物 (3)</button>
+                            <button onclick="filterDataset('insect')" id="filter-insect" class="filter-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition text-center whitespace-nowrap">昆蟲 (3)</button>
                         </div>
                     </div>
 
                     <!-- 物種卡片網格 (由 JS 動態渲染) -->
-                    <div id="dataset-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <div id="dataset-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
                         <!-- 卡片內容由 JavaScript 生成 -->
                     </div>
                 </div>
 
                 <!-- 前往遊戲按鈕 -->
-                <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-4">
-                    <button onclick="navigateTo('hint')" class="w-full sm:w-auto px-5 py-3 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-100 font-medium transition flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-arrow-left"></i> 回看破關提示
+                <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-md border border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <button onclick="navigateTo('home')" class="w-full sm:w-auto px-5 py-3 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-100 font-medium transition flex items-center justify-center gap-2 text-sm sm:text-base">
+                        <i class="fa-solid fa-arrow-left"></i> 返回首頁
                     </button>
-                    <div class="text-center sm:text-right">
-                        <p class="text-xs text-slate-500 mb-1">已完成知識學習？準備好你的手機相機！</p>
-                        <button onclick="navigateTo('game')" class="w-full sm:w-auto bg-primary-blue hover:bg-[#006285] text-white font-bold px-8 py-3.5 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
+                    <div class="w-full sm:w-auto text-center sm:text-right">
+                        <p class="text-xs text-slate-500 mb-1.5">已完成知識學習？準備好你的手機相機！</p>
+                        <button onclick="navigateTo('game')" class="w-full sm:w-auto bg-primary-blue hover:bg-[#006285] text-white font-bold px-6 sm:px-8 py-3.5 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 text-sm sm:text-base">
                             <i class="fa-solid fa-camera"></i>
                             <span>前往互動小遊戲：生態攝影師</span>
                         </button>
@@ -300,25 +225,25 @@
         </section>
 
         <!-- ========================================== -->
-        <!-- 頁面 4：互動小遊戲 (Eco Photographer Game)   -->
+        <!-- 頁面 3：互動小遊戲 (Eco Photographer Game)   -->
         <!-- ========================================== -->
         <section id="page-game" class="page-section">
-            <div class="bg-white rounded-3xl shadow-lg overflow-hidden theme-border p-6 sm:p-10">
+            <div class="bg-white rounded-3xl shadow-lg overflow-hidden theme-border p-5 sm:p-10">
                 
                 <!-- 遊戲標題 -->
-                <div class="text-center max-w-xl mx-auto mb-8">
+                <div class="text-center max-w-xl mx-auto mb-6 sm:mb-8">
                     <span class="inline-block bg-primary-blue/10 text-primary-blue font-bold text-xs px-3 py-1 rounded-full mb-2">
                         <i class="fa-solid fa-camera-retro mr-1"></i> 實境互動挑戰
                     </span>
                     <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-800">生態攝影師</h2>
-                    <p class="text-slate-600 text-sm sm:text-base mt-2">
+                    <p class="text-slate-600 text-sm sm:text-base mt-2 leading-relaxed">
                         請在宮燈大道現場尋找<strong class="text-primary-teal">「薔薇花叢」</strong>或<strong class="text-primary-teal">「薔薇葉片」</strong>，拍下清晰照片並上傳，即可解鎖生態知識考驗！
                     </p>
                 </div>
 
                 <!-- 步驟一：相機拍照與上傳區塊 -->
                 <div id="step-upload" class="max-w-lg mx-auto">
-                    <div class="border-2 border-dashed border-primary-teal/40 bg-primary-teal/5 rounded-3xl p-6 text-center transition hover:border-primary-teal">
+                    <div class="border-2 border-dashed border-primary-teal/40 bg-primary-teal/5 rounded-3xl p-4 sm:p-6 text-center transition hover:border-primary-teal">
                         
                         <!-- 圖片預覽框 -->
                         <div id="image-preview-container" class="hidden mb-4 relative rounded-2xl overflow-hidden shadow-md bg-slate-900 aspect-video flex items-center justify-center">
@@ -329,12 +254,12 @@
                         </div>
 
                         <!-- 預設上傳引導圖示 -->
-                        <div id="upload-placeholder" class="py-6 space-y-3">
-                            <div class="w-16 h-16 bg-primary-teal/15 text-primary-teal rounded-full flex items-center justify-center mx-auto text-3xl">
+                        <div id="upload-placeholder" class="py-5 sm:py-6 space-y-3">
+                            <div class="w-14 h-14 sm:w-16 sm:h-16 bg-primary-teal/15 text-primary-teal rounded-full flex items-center justify-center mx-auto text-2xl sm:text-3xl">
                                 <i class="fa-solid fa-camera"></i>
                             </div>
-                            <h3 class="font-bold text-slate-800">拍攝或上傳薔薇花照片</h3>
-                            <p class="text-xs text-slate-500 max-w-xs mx-auto">
+                            <h3 class="font-bold text-slate-800 text-base">拍攝或上傳薔薇花照片</h3>
+                            <p class="text-xs text-slate-500 max-w-xs mx-auto leading-relaxed">
                                 支援手機直接開啟相機拍照，或從相簿選取現場拍攝的薔薇花叢 / 葉子圖片。
                             </p>
                         </div>
@@ -345,17 +270,17 @@
 
                         <!-- 操作按鈕組 -->
                         <div id="upload-buttons" class="flex flex-col sm:flex-row gap-3 justify-center mt-4">
-                            <button onclick="document.getElementById('camera-input').click()" class="bg-primary-teal hover:bg-[#005557] text-white font-bold px-6 py-3 rounded-xl shadow transition flex items-center justify-center gap-2">
+                            <button onclick="document.getElementById('camera-input').click()" class="w-full sm:w-auto bg-primary-teal hover:bg-[#005557] text-white font-bold px-6 py-3 rounded-xl shadow transition flex items-center justify-center gap-2 text-sm sm:text-base">
                                 <i class="fa-solid fa-camera"></i> 開啟相機拍照
                             </button>
-                            <button onclick="document.getElementById('gallery-input').click()" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-medium px-5 py-3 rounded-xl transition flex items-center justify-center gap-2">
+                            <button onclick="document.getElementById('gallery-input').click()" class="w-full sm:w-auto bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-medium px-5 py-3 rounded-xl transition flex items-center justify-center gap-2 text-sm sm:text-base">
                                 <i class="fa-regular fa-image"></i> 從相簿上傳
                             </button>
                         </div>
 
                         <!-- 照片分析/確認按鈕 -->
                         <div id="analyze-btn-container" class="hidden mt-4">
-                            <button onclick="triggerQuiz()" class="w-full bg-primary-blue hover:bg-[#006285] text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition flex items-center justify-center gap-2 animate-pulse">
+                            <button onclick="triggerQuiz()" class="w-full bg-primary-blue hover:bg-[#006285] text-white font-bold py-3.5 px-4 sm:px-6 rounded-xl shadow-md transition flex items-center justify-center gap-2 animate-pulse text-sm sm:text-base">
                                 <i class="fa-solid fa-wand-magic-sparkles"></i> 辨識植物並開啟生態謎題
                             </button>
                         </div>
@@ -364,19 +289,19 @@
 
                 <!-- 步驟二：客製化選擇題區塊 (上傳照片後顯示) -->
                 <div id="step-quiz" class="hidden max-w-xl mx-auto mt-8 pt-8 border-t border-slate-200 animate-[fadeIn_0.5s_ease-out]">
-                    <div class="bg-primary-blue/10 border border-primary-blue/25 rounded-2xl p-5 mb-6 flex items-center gap-4">
-                        <div class="w-12 h-12 rounded-xl bg-primary-blue text-white flex items-center justify-center text-xl shrink-0">
+                    <div class="bg-primary-blue/10 border border-primary-blue/25 rounded-2xl p-4 sm:p-5 mb-6 flex items-center gap-3 sm:gap-4">
+                        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-primary-blue text-white flex items-center justify-center text-lg sm:text-xl shrink-0">
                             <i class="fa-solid fa-spa"></i>
                         </div>
-                        <div>
-                            <span class="text-xs font-bold text-primary-blue uppercase">影像辨識成功：薔薇花 (Rosa)</span>
+                        <div class="min-w-0">
+                            <span class="text-xs font-bold text-primary-blue uppercase block truncate">影像辨識成功：薔薇花 (Rosa)</span>
                             <h3 class="font-bold text-slate-800 text-base sm:text-lg">客製化生態考驗</h3>
                         </div>
                     </div>
 
                     <div class="space-y-4">
                         <!-- 題目進度指示列 -->
-                        <div class="flex items-center justify-between text-xs font-bold text-slate-500 bg-slate-100 px-4 py-2.5 rounded-xl">
+                        <div class="flex items-center justify-between text-xs font-bold text-slate-500 bg-slate-100 px-3.5 py-2.5 rounded-xl">
                             <span id="quiz-progress-text" class="text-primary-teal">第 1 題 / 共 5 題</span>
                             <div class="flex gap-1.5" id="quiz-dots">
                                 <span class="w-2.5 h-2.5 rounded-full bg-primary-teal"></span>
@@ -387,7 +312,7 @@
                             </div>
                         </div>
 
-                        <p id="quiz-question-text" class="font-serif font-bold text-lg sm:text-xl text-slate-800">
+                        <p id="quiz-question-text" class="font-serif font-bold text-base sm:text-xl text-slate-800 leading-snug">
                             題目載入中...
                         </p>
 
@@ -395,11 +320,11 @@
                         <div class="space-y-3" id="quiz-options"></div>
 
                         <!-- 答題回饋訊息框 (取代 alert) -->
-                        <div id="quiz-feedback" class="hidden p-4 rounded-2xl text-sm font-medium"></div>
+                        <div id="quiz-feedback" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-medium leading-relaxed"></div>
 
                         <!-- 下一題按鈕 -->
                         <div id="next-question-container" class="hidden pt-2 flex justify-end">
-                            <button onclick="nextQuestion()" id="next-question-btn" class="bg-primary-teal hover:bg-[#005557] text-white font-bold px-6 py-3 rounded-xl shadow transition flex items-center gap-2">
+                            <button onclick="nextQuestion()" id="next-question-btn" class="w-full sm:w-auto bg-primary-teal hover:bg-[#005557] text-white font-bold px-6 py-3 rounded-xl shadow transition flex items-center justify-center gap-2 text-sm sm:text-base">
                                 <span>前往下一題</span>
                                 <i class="fa-solid fa-arrow-right"></i>
                             </button>
@@ -409,18 +334,18 @@
 
                 <!-- 步驟三：通關成功與下一關提示區塊 -->
                 <div id="step-complete" class="hidden max-w-xl mx-auto mt-8 pt-8 border-t-2 border-primary-teal/30 animate-[fadeIn_0.6s_ease-out]">
-                    <div class="bg-gradient-to-br from-primary-teal to-primary-blue text-white rounded-3xl p-6 sm:p-8 shadow-xl text-center relative overflow-hidden">
-                        <div class="w-16 h-16 bg-white text-primary-teal rounded-full flex items-center justify-center text-3xl mx-auto mb-4 shadow-md">
+                    <div class="bg-gradient-to-br from-primary-teal to-primary-blue text-white rounded-3xl p-5 sm:p-8 shadow-xl text-center relative overflow-hidden">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 bg-white text-primary-teal rounded-full flex items-center justify-center text-2xl sm:text-3xl mx-auto mb-4 shadow-md">
                             <i class="fa-solid fa-trophy"></i>
                         </div>
-                        <h3 class="font-serif text-2xl sm:text-3xl font-bold mb-2">恭喜通過關卡二！</h3>
-                        <p class="text-white/90 text-sm mb-6">
+                        <h3 class="font-serif text-xl sm:text-3xl font-bold mb-2">恭喜通過關卡二！</h3>
+                        <p class="text-white/90 text-xs sm:text-sm mb-6 leading-relaxed">
                             你已成功完成「宮燈大道的里山共生」生態攝影與五道生態知識考驗！薔薇花叢不僅美化校園，更是都市里山生態系中不可或缺的昆蟲補給站。
                         </p>
 
                         <!-- 下一關地點提示卡 -->
-                        <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl p-5 text-left">
-                            <div class="flex items-center gap-2 text-white font-bold text-sm mb-2">
+                        <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl p-4 sm:p-5 text-left">
+                            <div class="flex items-center gap-2 text-white font-bold text-xs sm:text-sm mb-2">
                                 <i class="fa-solid fa-compass"></i>
                                 <span>【解鎖第三關地點提示】</span>
                             </div>
@@ -430,7 +355,7 @@
                         </div>
 
                         <div class="mt-6 flex justify-center gap-3">
-                            <button onclick="navigateTo('home')" class="bg-white text-primary-teal hover:bg-slate-100 font-bold px-6 py-2.5 rounded-xl text-sm transition">
+                            <button onclick="navigateTo('home')" class="w-full sm:w-auto bg-white text-primary-teal hover:bg-slate-100 font-bold px-6 py-3 rounded-xl text-sm transition">
                                 返回關卡首頁
                             </button>
                         </div>
@@ -439,7 +364,7 @@
 
                 <!-- 底部返回按鈕 -->
                 <div class="mt-8 pt-4 border-t border-slate-100 flex justify-start">
-                    <button onclick="navigateTo('learn')" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-100 text-sm font-medium transition flex items-center gap-2">
+                    <button onclick="navigateTo('learn')" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-100 text-sm font-medium transition flex items-center justify-center gap-2">
                         <i class="fa-solid fa-arrow-left"></i> 返回教學與資料集
                     </button>
                 </div>
@@ -809,9 +734,9 @@
             // 渲染選項按鈕
             const optionsContainer = document.getElementById('quiz-options');
             optionsContainer.innerHTML = qData.options.map((optText, i) => `
-                <button onclick="checkAnswer(${i})" class="quiz-option w-full text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-primary-teal hover:bg-primary-teal/5 transition flex items-start gap-3">
-                    <span class="w-7 h-7 rounded-full bg-slate-100 text-slate-700 font-bold flex items-center justify-center shrink-0 text-sm">${labels[i]}</span>
-                    <span class="text-slate-700 font-medium pt-0.5">${optText}</span>
+                <button onclick="checkAnswer(${i})" class="quiz-option w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 hover:border-primary-teal hover:bg-primary-teal/5 transition flex items-start gap-3">
+                    <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-slate-100 text-slate-700 font-bold flex items-center justify-center shrink-0 text-xs sm:text-sm mt-0.5">${labels[i]}</span>
+                    <span class="text-slate-700 font-medium text-sm sm:text-base leading-snug">${optText}</span>
                 </button>
             `).join('');
 
