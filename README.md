@@ -52,22 +52,22 @@
     </style>
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col justify-between overflow-x-hidden">
-
-    <!-- 頂部導覽列 (進度指示與快速切換，針對手機版優化防跑版) -->
+    <!-- 頂部導覽列 (進度指示與快速切換，手機版完整呈現標題) -->
     <header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-40 border-b border-slate-200">
-        <div class="max-w-4xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center space-x-2 cursor-pointer min-w-0" onclick="navigateTo('home')">
-                <span class="bg-primary-blue text-white text-[11px] sm:text-xs font-bold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full shrink-0">STAGE 02</span>
-                <h1 class="font-serif font-bold text-sm sm:text-lg text-primary-teal truncate">宮燈大道的里山共生</h1>
+        <div class="max-w-4xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center justify-center sm:justify-start cursor-pointer" onclick="navigateTo('home')">
+                <h1 class="font-serif font-bold text-base sm:text-lg text-primary-teal leading-snug text-center sm:text-left">
+                    陸地生態 —— 宮燈大道的里山共生
+                </h1>
             </div>
             
-            <!-- 步驟進度指示器 (已移除提示頁，保留首頁、教學、挑戰) -->
-            <nav class="flex items-center space-x-1 sm:space-x-2 text-xs sm:text-sm ml-auto">
-                <button onclick="navigateTo('home')" id="nav-home" class="nav-btn px-2.5 py-1.5 rounded-lg font-medium transition bg-primary-teal text-white whitespace-nowrap">首頁</button>
+            <!-- 步驟進度指示器 -->
+            <nav class="flex items-center justify-center sm:justify-end space-x-1.5 sm:space-x-2 text-xs sm:text-sm">
+                <button onclick="navigateTo('home')" id="nav-home" class="nav-btn px-3 py-1.5 rounded-lg font-medium transition bg-primary-teal text-white whitespace-nowrap">首頁</button>
                 <span class="text-slate-300"><i class="fa-solid fa-chevron-right text-[10px]"></i></span>
-                <button onclick="navigateTo('learn')" id="nav-learn" class="nav-btn px-2.5 py-1.5 rounded-lg font-medium transition text-slate-600 hover:bg-slate-100 whitespace-nowrap">教學</button>
+                <button onclick="navigateTo('learn')" id="nav-learn" class="nav-btn px-3 py-1.5 rounded-lg font-medium transition text-slate-600 hover:bg-slate-100 whitespace-nowrap">教學</button>
                 <span class="text-slate-300"><i class="fa-solid fa-chevron-right text-[10px]"></i></span>
-                <button onclick="navigateTo('game')" id="nav-game" class="nav-btn px-2.5 py-1.5 rounded-lg font-medium transition text-slate-600 hover:bg-slate-100 whitespace-nowrap">挑戰</button>
+                <button onclick="navigateTo('game')" id="nav-game" class="nav-btn px-3 py-1.5 rounded-lg font-medium transition text-slate-600 hover:bg-slate-100 whitespace-nowrap">挑戰</button>
             </nav>
         </div>
     </header>
