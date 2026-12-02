@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,20 +19,20 @@
                     },
                     colors: {
                         'primary-teal': '#006D6F',    /* 主色一：深藍綠 */
-                        'primary-blue': '#007BA7',    /* 主色二：天青藍 */
-                        'surface-bg': '#F4F8F9',      /* 清爽淺藍灰底色 */
+                        'primary-blue': '#005AB5',    /* 主色二：亮寶藍 */
+                        'surface-bg': '#000000',      /* 深黑背景底色 */
                     }
                 }
             }
         }
     </script>
     <style>
-        /* 自定義平滑過渡與簡約背景紋理 */
+        /* 自定義平滑過渡與深黑科技感背景 */
         body {
             font-family: "Microsoft JhengHei", "微軟正黑體", sans-serif;
-            background-color: #F4F8F9;
-            background-image: radial-gradient(#006D6F15 1px, transparent 1px);
-            background-size: 20px 20px;
+            background: linear-gradient(160deg, #000000 0%, #000000 55%, #005AB5 100%);
+            background-attachment: fixed;
+            color: #F8FAFC;
         }
         .page-section {
             display: none;
@@ -46,28 +47,33 @@
         }
         /* 雙主色裝飾邊框 */
         .theme-border {
-            border-top: 6px solid #006D6F;
-            border-bottom: 4px solid #007BA7;
+            border-top: 6px solid #005AB5;
+            border-bottom: 4px solid #006D6F;
+        }
+        /* 隱藏 GitHub Pages / Jekyll 可能自動產生的儲存庫名稱標題 */
+        .markdown-body > h1:first-child,
+        a[href*="satoyama-stage"] {
+            display: none !important;
         }
     </style>
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col justify-between overflow-x-hidden">
     <!-- 頂部導覽列 (進度指示與快速切換，手機版完整呈現標題) -->
-    <header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-40 border-b border-slate-200">
+    <header class="bg-black/90 backdrop-blur-md shadow-md sticky top-0 z-40 border-b border-[#005AB5]/50">
         <div class="max-w-4xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div class="flex items-center justify-center sm:justify-start cursor-pointer" onclick="navigateTo('home')">
-                <h1 class="font-serif font-bold text-base sm:text-lg text-primary-teal leading-snug text-center sm:text-left">
+                <h1 class="font-serif font-bold text-base sm:text-lg text-white leading-snug text-center sm:text-left">
                     陸地生態 —— 宮燈大道的里山共生
                 </h1>
             </div>
             
             <!-- 步驟進度指示器 -->
             <nav class="flex items-center justify-center sm:justify-end space-x-1.5 sm:space-x-2 text-xs sm:text-sm">
-                <button onclick="navigateTo('home')" id="nav-home" class="nav-btn px-3 py-1.5 rounded-lg font-medium transition bg-primary-teal text-white whitespace-nowrap">首頁</button>
-                <span class="text-slate-300"><i class="fa-solid fa-chevron-right text-[10px]"></i></span>
-                <button onclick="navigateTo('learn')" id="nav-learn" class="nav-btn px-3 py-1.5 rounded-lg font-medium transition text-slate-600 hover:bg-slate-100 whitespace-nowrap">教學</button>
-                <span class="text-slate-300"><i class="fa-solid fa-chevron-right text-[10px]"></i></span>
-                <button onclick="navigateTo('game')" id="nav-game" class="nav-btn px-3 py-1.5 rounded-lg font-medium transition text-slate-600 hover:bg-slate-100 whitespace-nowrap">挑戰</button>
+                <button onclick="navigateTo('home')" id="nav-home" class="nav-btn px-3 py-1.5 rounded-lg font-medium transition bg-primary-blue text-white whitespace-nowrap">首頁</button>
+                <span class="text-slate-500"><i class="fa-solid fa-chevron-right text-[10px]"></i></span>
+                <button onclick="navigateTo('learn')" id="nav-learn" class="nav-btn px-3 py-1.5 rounded-lg font-medium transition text-slate-300 hover:bg-white/10 whitespace-nowrap">教學</button>
+                <span class="text-slate-500"><i class="fa-solid fa-chevron-right text-[10px]"></i></span>
+                <button onclick="navigateTo('game')" id="nav-game" class="nav-btn px-3 py-1.5 rounded-lg font-medium transition text-slate-300 hover:bg-white/10 whitespace-nowrap">挑戰</button>
             </nav>
         </div>
     </header>
@@ -79,9 +85,9 @@
         <!-- 頁面 1：首頁 (Home Page)                    -->
         <!-- ========================================== -->
         <section id="page-home" class="page-section active">
-            <div class="bg-white rounded-3xl shadow-lg overflow-hidden theme-border">
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden theme-border">
                 <!-- 視覺橫幅 -->
-                <div class="relative h-56 sm:h-80 bg-gradient-to-br from-primary-teal to-primary-blue flex items-center justify-center p-5 sm:p-6 text-center overflow-hidden">
+                <div class="relative h-56 sm:h-80 bg-gradient-to-br from-[#000000] to-[#005AB5] flex items-center justify-center p-5 sm:p-6 text-center overflow-hidden">
                     <!-- 簡約幾何裝飾 SVG -->
                     <svg class="absolute inset-0 w-full h-full opacity-15" viewBox="0 0 800 400" fill="none">
                         <circle cx="150" cy="100" r="140" fill="#ffffff"/>
@@ -137,7 +143,7 @@
                     </div>
 
                     <div class="flex justify-center pt-2">
-                        <button onclick="navigateTo('learn')" class="w-full sm:w-auto bg-primary-blue hover:bg-[#006285] text-white font-bold text-base sm:text-lg px-6 sm:px-8 py-4 rounded-2xl shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5 flex items-center justify-center gap-3">
+                        <button onclick="navigateTo('learn')" class="w-full sm:w-auto bg-primary-blue hover:bg-[#004488] text-white font-bold text-base sm:text-lg px-6 sm:px-8 py-4 rounded-2xl shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5 flex items-center justify-center gap-3">
                             <span>開始探索：進入生態教學</span>
                             <i class="fa-solid fa-arrow-right"></i>
                         </button>
@@ -214,7 +220,7 @@
                     </button>
                     <div class="w-full sm:w-auto text-center sm:text-right">
                         <p class="text-xs text-slate-500 mb-1.5">已完成知識學習？準備好你的手機相機！</p>
-                        <button onclick="navigateTo('game')" class="w-full sm:w-auto bg-primary-blue hover:bg-[#006285] text-white font-bold px-6 sm:px-8 py-3.5 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 text-sm sm:text-base">
+                        <button onclick="navigateTo('game')" class="w-full sm:w-auto bg-primary-blue hover:bg-[#004488] text-white font-bold px-6 sm:px-8 py-3.5 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 text-sm sm:text-base">
                             <i class="fa-solid fa-camera"></i>
                             <span>前往互動小遊戲：生態攝影師</span>
                         </button>
@@ -280,9 +286,10 @@
 
                         <!-- 照片分析/確認按鈕 -->
                         <div id="analyze-btn-container" class="hidden mt-4">
-                            <button onclick="triggerQuiz()" class="w-full bg-primary-blue hover:bg-[#006285] text-white font-bold py-3.5 px-4 sm:px-6 rounded-xl shadow-md transition flex items-center justify-center gap-2 animate-pulse text-sm sm:text-base">
-                                <i class="fa-solid fa-wand-magic-sparkles"></i> 辨識植物並開啟生態謎題
+                            <button onclick="triggerQuiz()" id="analyze-btn" class="w-full bg-primary-blue hover:bg-[#004488] text-white font-bold py-3.5 px-4 sm:px-6 rounded-xl shadow-md transition flex items-center justify-center gap-2 animate-pulse text-sm sm:text-base">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> <span>上傳紀錄並開啟生態謎題</span>
                             </button>
+                            <p id="upload-status-msg" class="text-xs text-slate-500 mt-2 hidden"></p>
                         </div>
                     </div>
                 </div>
@@ -333,9 +340,9 @@
                 </div>
 
                 <!-- 步驟三：通關成功與下一關提示區塊 -->
-                <div id="step-complete" class="hidden max-w-xl mx-auto mt-8 pt-8 border-t-2 border-primary-teal/30 animate-[fadeIn_0.6s_ease-out]">
-                    <div class="bg-gradient-to-br from-primary-teal to-primary-blue text-white rounded-3xl p-5 sm:p-8 shadow-xl text-center relative overflow-hidden">
-                        <div class="w-14 h-14 sm:w-16 sm:h-16 bg-white text-primary-teal rounded-full flex items-center justify-center text-2xl sm:text-3xl mx-auto mb-4 shadow-md">
+                <div id="step-complete" class="hidden max-w-xl mx-auto mt-8 pt-8 border-t-2 border-primary-blue/30 animate-[fadeIn_0.6s_ease-out]">
+                    <div class="bg-gradient-to-br from-[#000000] to-[#005AB5] text-white rounded-3xl p-5 sm:p-8 shadow-xl text-center relative overflow-hidden">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 bg-white text-primary-blue rounded-full flex items-center justify-center text-2xl sm:text-3xl mx-auto mb-4 shadow-md">
                             <i class="fa-solid fa-trophy"></i>
                         </div>
                         <h3 class="font-serif text-xl sm:text-3xl font-bold mb-2">恭喜通過關卡二！</h3>
@@ -355,7 +362,7 @@
                         </div>
 
                         <div class="mt-6 flex justify-center gap-3">
-                            <button onclick="navigateTo('home')" class="w-full sm:w-auto bg-white text-primary-teal hover:bg-slate-100 font-bold px-6 py-3 rounded-xl text-sm transition">
+                            <button onclick="navigateTo('home')" class="w-full sm:w-auto bg-white text-primary-blue hover:bg-slate-100 font-bold px-6 py-3 rounded-xl text-sm transition">
                                 返回關卡首頁
                             </button>
                         </div>
@@ -375,7 +382,7 @@
     </main>
 
     <!-- 頁尾資訊 -->
-    <footer class="bg-primary-teal text-white/80 text-xs py-6 px-4 mt-10">
+    <footer class="bg-black/90 border-t border-[#005AB5]/50 text-white/80 text-xs py-6 px-4 mt-10">
         <div class="max-w-4xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
             <p class="font-serif text-white">校園實境生態探索 • 關卡二：宮燈大道的里山共生</p>
             <p>GitHub Pages 靜態互動教學網站展示版</p>
@@ -392,6 +399,10 @@
                 <span id="modal-category" class="text-xs font-bold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-full">伴生植物</span>
                 <h3 id="modal-title" class="font-serif text-2xl font-bold mt-2">物種名稱</h3>
                 <p id="modal-scientific" class="text-xs italic opacity-85 mt-0.5">Scientific Name</p>
+            </div>
+            <!-- 若該物種有設定真實照片，會在此顯示 -->
+            <div id="modal-image-wrapper" class="hidden w-full h-48 bg-slate-100 overflow-hidden">
+                <img id="modal-image" src="" alt="物種照片" class="w-full h-full object-cover">
             </div>
             <div class="p-6 space-y-4">
                 <div>
@@ -422,13 +433,14 @@
                 id: 'rose',
                 type: 'plant',
                 typeLabel: '伴生植物',
-                name: '校園薔薇 (薔薇花叢)',
+                name: '薔薇花 (薔薇花叢)',
                 scientific: 'Rosa spp.',
                 icon: '🌹',
+                image: '',
                 badgeColor: 'bg-primary-teal',
-                summary: '宮燈大道步道旁常見的開花灌木，花朵具香氣，枝幹帶有皮刺與茂密複葉。',
-                description: '落葉或半常綠灌木，枝幹具有鉤狀皮刺，羽狀複葉邊緣有鋸齒。花朵多為粉紅、桃紅或白色，花蕊豐富且能散發淡雅花香吸引昆蟲。',
-                symbiosis: '花朵提供豐富的蜜源與花粉吸引蜜蜂、食蚜蠅與蝴蝶前來授粉；帶刺且交織茂密的枝葉則是螳螂、蜘蛛與小型昆蟲躲避鳥類捕食的天然安全堡壘。',
+                summary: '宮燈大道最具代表性的灌木，花朵芬芳艷麗，枝幹具有皮刺且枝葉茂密。',
+                description: '常綠或半常綠灌木，羽狀複葉邊緣有鋸齒，枝幹上的皮刺能有效防止大型動物啃食，茂密枝葉亦具備綠籬防塵功能。花朵具有豐富花粉與香氣。',
+                symbiosis: '花朵提供豐富的食源吸引蜜蜂、食蚜蠅與蝴蝶前來授粉；帶刺且茂密的灌木叢則是螳螂、蜘蛛與小型昆蟲躲避天敵的安全庇護所。',
                 location: '宮燈大道兩側花圃'
             },
             {
@@ -438,6 +450,7 @@
                 name: '樟樹',
                 scientific: 'Cinnamomum camphora',
                 icon: '🌳',
+                image: '',
                 badgeColor: 'bg-primary-teal',
                 summary: '台灣原生常綠大喬木，全株散發獨特樟腦香氣，構成步道高層樹冠。',
                 description: '樹冠濃密呈廣卵形，樹皮有深縱裂紋，葉片揉碎後有清香。其含有的樟腦成分是天然的防蟲物質，能抵抗多數害蟲啃食。',
@@ -451,6 +464,7 @@
                 name: '正榕 (榕樹)',
                 scientific: 'Ficus microcarpa',
                 icon: '🌿',
+                image: '',
                 badgeColor: 'bg-primary-teal',
                 summary: '生命力極強的原生喬木，擁有獨特的氣生根與隱頭果結構。',
                 description: '樹幹常長出褐色氣生根，垂落地面後可形成支柱根。果實為隱頭果，花朵隱藏在果實內部，需靠特定昆蟲才能完成授粉。',
@@ -464,6 +478,7 @@
                 name: '青帶鳳蝶',
                 scientific: 'Graphium sarpedon',
                 icon: '🦋',
+                image: '',
                 badgeColor: 'bg-primary-blue',
                 summary: '飛行速度極快的鳳蝶，黑色翅膀中央有一道亮麗的青綠色帶狀斑紋。',
                 description: '展翅約 55-65 毫米，雙翅狹長呈三角形，無尾突。喜歡在陽光充足的花叢間快速穿梭吸食花蜜，雄蝶常在潮濕地面吸水。',
@@ -477,10 +492,11 @@
                 name: '台灣熊蜂 / 木蜂',
                 scientific: 'Xylocopa ruficeps',
                 icon: '🐝',
+                image: '',
                 badgeColor: 'bg-primary-blue',
                 summary: '體型圓胖、飛行時發出低沉嗡嗡聲的勤勞傳粉者。',
                 description: '體型碩大且全身覆蓋濃密絨毛，腳部具有特化的花粉籃結構，能夠在氣溫較低的清晨就開始外出採集花蜜與花粉。',
-                symbiosis: '薔薇花擁有豐富的花粉與花藥，熊蜂透過高頻率的「震動授粉（Buzz Pollination）」能有效採集花粉並幫助薔薇完成授粉。',
+                symbiosis: '頻繁造訪薔薇花叢採集花粉與花蜜，毛茸茸的身體能沾附大量花粉並傳遞至其他花朵，是薔薇花最有效率的「專屬授粉員」。',
                 location: '盛開的薔薇花叢內部'
             },
             {
@@ -490,6 +506,7 @@
                 name: '寬腹螳螂',
                 scientific: 'Hierodula patellifera',
                 icon: '🦗',
+                image: '',
                 badgeColor: 'bg-primary-blue',
                 summary: '潛伏在綠葉間的肉食性昆蟲，擁有鐮刀狀的前足與絕佳保護色。',
                 description: '體色多為翠綠色或褐色，前足腿節內側有明顯的黃白色顆粒突起，能精準捕捉靠近的獵物。',
@@ -502,28 +519,24 @@
         // 2. 頁面導覽切換控制 (SPA Routing)
         // ==========================================
         function navigateTo(pageId) {
-            // 隱藏所有頁面
             document.querySelectorAll('.page-section').forEach(section => {
                 section.classList.remove('active');
             });
-            // 顯示目標頁面
             const targetSection = document.getElementById(`page-${pageId}`);
             if (targetSection) {
                 targetSection.classList.add('active');
             }
 
-            // 更新頂部導覽列按鈕樣式
             document.querySelectorAll('.nav-btn').forEach(btn => {
-                btn.classList.remove('bg-primary-teal', 'text-white');
-                btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+                btn.classList.remove('bg-primary-blue', 'text-white');
+                btn.classList.add('text-slate-300', 'hover:bg-white/10');
             });
             const activeBtn = document.getElementById(`nav-${pageId}`);
             if (activeBtn) {
-                activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-100');
-                activeBtn.classList.add('bg-primary-teal', 'text-white');
+                activeBtn.classList.remove('text-slate-300', 'hover:bg-white/10');
+                activeBtn.classList.add('bg-primary-blue', 'text-white');
             }
 
-            // 平滑捲動至頂部
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -541,22 +554,31 @@
 
             filteredData.forEach(item => {
                 const card = document.createElement('div');
-                card.className = `rounded-2xl border border-slate-200 p-5 transition hover:shadow-lg hover:border-primary-teal/50 cursor-pointer flex flex-col justify-between bg-white hover:-translate-y-1`;
+                card.className = `rounded-2xl border border-slate-200 overflow-hidden transition hover:shadow-lg hover:border-primary-teal/50 cursor-pointer flex flex-col justify-between bg-white hover:-translate-y-1`;
                 card.onclick = () => openSpeciesModal(item);
 
                 const linkColor = item.type === 'plant' ? 'text-primary-teal' : 'text-primary-blue';
 
+                const mediaHtml = item.image 
+                    ? `<div class="relative h-36 w-full bg-slate-100 overflow-hidden">
+                           <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover">
+                           <span class="${item.badgeColor} text-white text-xs font-bold px-2.5 py-1 rounded-full absolute top-3 right-3 shadow">${item.typeLabel}</span>
+                       </div>`
+                    : `<div class="flex items-center justify-between mb-3">
+                           <span class="text-3xl">${item.icon}</span>
+                           <span class="${item.badgeColor} text-white text-xs font-bold px-2.5 py-1 rounded-full">${item.typeLabel}</span>
+                       </div>`;
+
                 card.innerHTML = `
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-3xl">${item.icon}</span>
-                            <span class="${item.badgeColor} text-white text-xs font-bold px-2.5 py-1 rounded-full">${item.typeLabel}</span>
+                    <div class="${item.image ? '' : 'p-5 pb-0'}">
+                        ${mediaHtml}
+                        <div class="${item.image ? 'p-5 pb-0' : ''}">
+                            <h4 class="font-serif font-bold text-lg text-slate-800">${item.name}</h4>
+                            <p class="text-xs italic text-slate-400 mb-2">${item.scientific}</p>
+                            <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">${item.summary}</p>
                         </div>
-                        <h4 class="font-serif font-bold text-lg text-slate-800">${item.name}</h4>
-                        <p class="text-xs italic text-slate-400 mb-2">${item.scientific}</p>
-                        <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">${item.summary}</p>
                     </div>
-                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold ${linkColor}">
+                    <div class="p-5 pt-3 mt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold ${linkColor}">
                         <span>點擊查看生態檔案</span>
                         <i class="fa-solid fa-arrow-up-right-from-square"></i>
                     </div>
@@ -566,7 +588,6 @@
         }
 
         function filterDataset(type) {
-            // 更新篩選按鈕狀態
             document.querySelectorAll('.filter-btn').forEach(btn => {
                 btn.classList.remove('bg-white', 'text-primary-teal', 'shadow-sm');
                 btn.classList.add('text-slate-600');
@@ -579,7 +600,6 @@
             renderDataset(type);
         }
 
-        // 開啟物種詳細 Modal
         function openSpeciesModal(item) {
             document.getElementById('modal-category').textContent = item.typeLabel;
             document.getElementById('modal-title').textContent = `${item.icon} ${item.name}`;
@@ -587,6 +607,15 @@
             document.getElementById('modal-desc').textContent = item.description;
             document.getElementById('modal-symbiosis').textContent = item.symbiosis;
             document.getElementById('modal-location').textContent = item.location;
+
+            const imgWrapper = document.getElementById('modal-image-wrapper');
+            const imgEl = document.getElementById('modal-image');
+            if (item.image) {
+                imgEl.src = item.image;
+                imgWrapper.classList.remove('hidden');
+            } else {
+                imgWrapper.classList.add('hidden');
+            }
 
             const header = document.getElementById('modal-header');
             header.className = `p-6 text-white relative ${item.badgeColor}`;
@@ -603,8 +632,11 @@
         }
 
         // ==========================================
-        // 4. 互動小遊戲：生態攝影師邏輯 (五題選擇題)
+        // 4. 互動小遊戲：生態攝影師邏輯 (含 Google 試算表串接)
         // ==========================================
+        // 【請在此貼上您部署 Google Apps Script 後取得的 /exec 網址】
+        const GOOGLE_SCRIPT_URL = "請在此貼上您的_GOOGLE_APPS_SCRIPT_網址";
+
         const quizQuestions = [
             {
                 question: "第 1 題：這種植物（薔薇花）在早期校園中扮演什麼生態角色？",
@@ -669,6 +701,7 @@
         ];
 
         let currentQuestionIndex = 0;
+        let compressedBase64Image = "";
 
         function handleImageUpload(event) {
             const file = event.target.files[0];
@@ -676,14 +709,28 @@
 
             const reader = new FileReader();
             reader.onload = function(e) {
-                const previewImg = document.getElementById('preview-img');
-                previewImg.src = e.target.result;
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxWidth = 800;
+                    const scale = Math.min(1, maxWidth / img.width);
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
 
-                // 切換顯示狀態
-                document.getElementById('upload-placeholder').classList.add('hidden');
-                document.getElementById('upload-buttons').classList.add('hidden');
-                document.getElementById('image-preview-container').classList.remove('hidden');
-                document.getElementById('analyze-btn-container').classList.remove('hidden');
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                    compressedBase64Image = canvas.toDataURL('image/jpeg', 0.7);
+
+                    const previewImg = document.getElementById('preview-img');
+                    previewImg.src = compressedBase64Image;
+
+                    document.getElementById('upload-placeholder').classList.add('hidden');
+                    document.getElementById('upload-buttons').classList.add('hidden');
+                    document.getElementById('image-preview-container').classList.remove('hidden');
+                    document.getElementById('analyze-btn-container').classList.remove('hidden');
+                };
+                img.src = e.target.result;
             };
             reader.readAsDataURL(file);
         }
@@ -692,20 +739,53 @@
             document.getElementById('camera-input').value = '';
             document.getElementById('gallery-input').value = '';
             document.getElementById('preview-img').src = '';
+            compressedBase64Image = "";
 
             document.getElementById('upload-placeholder').classList.remove('hidden');
             document.getElementById('upload-buttons').classList.remove('hidden');
             document.getElementById('image-preview-container').classList.add('hidden');
             document.getElementById('analyze-btn-container').classList.add('hidden');
+            document.getElementById('upload-status-msg').classList.add('hidden');
             
-            // 重置測驗狀態並隱藏題目與通關畫面
             currentQuestionIndex = 0;
             document.getElementById('step-quiz').classList.add('hidden');
             document.getElementById('step-complete').classList.add('hidden');
         }
 
-        function triggerQuiz() {
-            // 隱藏分析按鈕，初始化並顯示第一題選擇題
+        async function triggerQuiz() {
+            const btn = document.getElementById('analyze-btn');
+            const statusMsg = document.getElementById('upload-status-msg');
+
+            if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.startsWith("https://")) {
+                btn.disabled = true;
+                btn.classList.remove('animate-pulse');
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>正在將照片紀錄傳送至雲端...</span>';
+                statusMsg.classList.remove('hidden');
+                statusMsg.textContent = "正在上傳影像至 Google 試算表，請稍候...";
+
+                try {
+                    await fetch(GOOGLE_SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: {
+                            'Content-Type': 'text/plain;charset=utf-8',
+                        },
+                        body: JSON.stringify({
+                            image: compressedBase64Image,
+                            timestamp: new Date().toLocaleString('zh-TW'),
+                            stage: "關卡二：宮燈大道的里山共生"
+                        })
+                    });
+                    statusMsg.textContent = "照片已成功傳送至雲端紀錄！";
+                } catch (error) {
+                    console.error("上傳發生錯誤:", error);
+                    statusMsg.textContent = "雲端連線忙碌，已直接為您開啟生態謎題！";
+                } finally {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> <span>上傳紀錄並開啟生態謎題</span>';
+                }
+            }
+
             document.getElementById('analyze-btn-container').classList.add('hidden');
             currentQuestionIndex = 0;
             renderQuestion(currentQuestionIndex);
@@ -719,7 +799,6 @@
             const qData = quizQuestions[index];
             const labels = ['A', 'B', 'C', 'D'];
 
-            // 更新進度文字與圓點
             document.getElementById('quiz-progress-text').textContent = `第 ${index + 1} 題 / 共 ${quizQuestions.length} 題`;
             const dotsContainer = document.getElementById('quiz-dots');
             dotsContainer.innerHTML = quizQuestions.map((_, i) => {
@@ -728,10 +807,8 @@
                 return `<span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>`;
             }).join('');
 
-            // 更新題目文字
             document.getElementById('quiz-question-text').textContent = qData.question;
 
-            // 渲染選項按鈕
             const optionsContainer = document.getElementById('quiz-options');
             optionsContainer.innerHTML = qData.options.map((optText, i) => `
                 <button onclick="checkAnswer(${i})" class="quiz-option w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 hover:border-primary-teal hover:bg-primary-teal/5 transition flex items-start gap-3">
@@ -740,7 +817,6 @@
                 </button>
             `).join('');
 
-            // 隱藏回饋與下一題按鈕
             const feedback = document.getElementById('quiz-feedback');
             feedback.classList.add('hidden');
             document.getElementById('next-question-container').classList.add('hidden');
@@ -751,7 +827,6 @@
             const options = document.querySelectorAll('.quiz-option');
             const feedback = document.getElementById('quiz-feedback');
 
-            // 重置所有選項樣式
             options.forEach(opt => {
                 opt.classList.remove('border-rose-500', 'bg-rose-50', 'border-primary-teal', 'bg-primary-teal/10');
             });
@@ -759,20 +834,16 @@
             feedback.classList.remove('hidden', 'bg-rose-100', 'text-rose-800', 'bg-primary-teal/15', 'text-primary-teal');
 
             if (selectedIndex === qData.correctIndex) {
-                // 答對邏輯
                 options[selectedIndex].classList.add('border-primary-teal', 'bg-primary-teal/10');
                 feedback.classList.add('bg-primary-teal/15', 'text-primary-teal');
                 feedback.innerHTML = `<i class="fa-solid fa-circle-check mr-1.5"></i> <strong>回答正確！</strong>${qData.correctMsg}`;
                 
-                // 鎖定選項按鈕避免重複點擊
                 options.forEach(opt => opt.disabled = true);
 
-                // 判斷是否還有下一題
                 if (currentQuestionIndex < quizQuestions.length - 1) {
                     const nextContainer = document.getElementById('next-question-container');
                     nextContainer.classList.remove('hidden');
                 } else {
-                    // 五題全數答對，顯示通關與第三關提示
                     setTimeout(() => {
                         const completeSection = document.getElementById('step-complete');
                         completeSection.classList.remove('hidden');
@@ -781,7 +852,6 @@
                 }
 
             } else {
-                // 答錯邏輯
                 options[selectedIndex].classList.add('border-rose-500', 'bg-rose-50');
                 feedback.classList.add('bg-rose-100', 'text-rose-800');
                 feedback.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1.5"></i> <strong>再想一想喔！</strong>${qData.hintMsg} 請重新選擇！`;
@@ -795,7 +865,6 @@
             }
         }
 
-        // 頁面載入完成後初始化資料集
         window.addEventListener('DOMContentLoaded', () => {
             renderDataset('all');
         });
